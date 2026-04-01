@@ -1,0 +1,1 @@
+"""Sicilosis backend application package."""
