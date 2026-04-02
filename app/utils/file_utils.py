@@ -1,10 +1,13 @@
 from __future__ import annotations
 
+import base64
+import io
 import shutil
 from pathlib import Path
 from uuid import uuid4
 
 from fastapi import UploadFile
+from PIL import Image
 
 
 def ensure_directory(path: Path) -> Path:
@@ -31,3 +34,16 @@ def safe_delete(path: Path) -> None:
             path.unlink(missing_ok=True)
     except OSError:
         pass
+
+
+def build_image_preview_data_url(path: Path, *, max_size: tuple[int, int] = (640, 640)) -> str | None:
+    try:
+        with Image.open(path) as image:
+            image = image.convert("RGB")
+            image.thumbnail(max_size)
+            buffer = io.BytesIO()
+            image.save(buffer, format="JPEG", quality=82, optimize=True)
+            encoded = base64.b64encode(buffer.getvalue()).decode("ascii")
+            return f"data:image/jpeg;base64,{encoded}"
+    except Exception:
+        return None

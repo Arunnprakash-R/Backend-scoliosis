@@ -35,7 +35,7 @@ def _assemble_report_payload(session_id: str, session_payload: dict[str, object]
         xray.get("clinical_summary") if isinstance(xray, dict) else None
     ) or (
         backphoto.get("message") if isinstance(backphoto, dict) else None
-    ) or "Session summary generated from the Sicilosis screening workflow."
+    ) or "Session summary generated from the Scoliosis screening workflow."
 
     recommendations: list[str] = []
     if isinstance(backphoto, dict):
@@ -47,8 +47,10 @@ def _assemble_report_payload(session_id: str, session_payload: dict[str, object]
 
     return {
         "session_id": session_id,
-        "title": "Sicilosis Quantum-Hybrid Scoliosis Report",
+        "title": "Scoliosis Quantum-Hybrid Scoliosis Report",
         "risk_level": risk_level,
+        "survey_score": session_payload.get("survey_score", 0.0),
+        "screening_recommendation": session_payload.get("recommendation", ""),
         "quantum_confidence_score": quantum_confidence,
         "clinical_summary": clinical_summary,
         "recommendations": recommendations,
@@ -70,7 +72,7 @@ async def generate_report(request: Request, payload: ReportGenerateRequest) -> R
 
     report_payload = _assemble_report_payload(payload.session_id, session.payload)
     report_payload["title"] = payload.title
-    report_path = settings.report_output_dir / f"sicilosis-report-{payload.session_id}.pdf"
+    report_path = settings.report_output_dir / f"scoliosis-report-{payload.session_id}.pdf"
     report_generator: ReportGenerator = request.app.state.report_generator
     pages = report_generator.build_pdf(report_path, report_payload, include_tamil=payload.include_tamil)
     await app_state.session_store.upsert_payload(payload.session_id, "report_path", str(report_path))
@@ -91,7 +93,7 @@ async def download_report(request: Request, session_id: str):
 
     report_path_value = session.payload.get("report_path")
     if not report_path_value:
-        report_path = settings.report_output_dir / f"sicilosis-report-{session_id}.pdf"
+        report_path = settings.report_output_dir / f"scoliosis-report-{session_id}.pdf"
     else:
         report_path = Path(str(report_path_value))
 

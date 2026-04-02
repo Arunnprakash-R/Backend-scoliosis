@@ -1,1 +1,1 @@
-"""Pydantic schemas for Sicilosis."""
+"""Pydantic schemas for Scoliosis."""

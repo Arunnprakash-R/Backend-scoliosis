@@ -1,1 +1,1 @@
-"""Utility helpers for Sicilosis."""
+"""Utility helpers for Scoliosis."""

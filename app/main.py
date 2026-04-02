@@ -81,7 +81,7 @@ async def lifespan(app: FastAPI):
 settings = get_settings()
 
 app = FastAPI(
-    title="Sicilosis Quantum-Hybrid Scoliosis Intelligence Platform",
+    title="Scoliosis Quantum-Hybrid Scoliosis Intelligence Platform",
     version=settings.app_version,
     description=(
         "Dual-path scoliosis screening backend with a Roboflow-powered back photo ensemble "
@@ -134,7 +134,7 @@ app.include_router(report_router)
 @app.get("/", include_in_schema=False)
 async def root():
     return {
-        "service": "Sicilosis Quantum-Hybrid Engine",
+        "service": "Scoliosis Quantum-Hybrid Engine",
         "docs": "/docs",
         "health": "/health",
         "models": ["scoliosis-dgqy2/1", "scoliosis-myka6/1", "scoliosis-detection-7bemw/1"],

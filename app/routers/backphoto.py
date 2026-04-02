@@ -5,7 +5,7 @@ from fastapi import APIRouter, BackgroundTasks, File, Form, Request, UploadFile
 from app.core.config import get_settings
 from app.schemas.analysis import BackPhotoAnalysisResponse
 from app.schemas.common import RiskLevel
-from app.utils.file_utils import build_temp_file_path, save_upload_file
+from app.utils.file_utils import build_image_preview_data_url, build_temp_file_path, save_upload_file
 from app.utils.validators import validate_image_file
 
 router = APIRouter(prefix="/api/analyze", tags=["Analysis"])
@@ -36,8 +36,14 @@ async def analyze_backphoto(
 
         result = await roboflow_client.analyze_backphoto(temp_path)
         risk_level = RiskLevel(result["risk_level"])
+        image_preview = build_image_preview_data_url(temp_path)
         response = BackPhotoAnalysisResponse(
             session_id=session_id,
+            file_name=image.filename,
+            image_preview=image_preview,
+            spine_curve_points=result.get("spine_curve_points"),
+            cobb_angle_degrees=result.get("cobb_angle_degrees"),
+            cobb_angle=result.get("cobb_angle"),
             quantum_confidence_score=result["quantum_confidence_score"],
             risk_level=risk_level,
             message="Back Photo powered by Roboflow (Object Detection + Classification + Keypoint)",
@@ -46,12 +52,17 @@ async def analyze_backphoto(
             detected_label=result["detected_label"],
             model_results=result["model_results"],
             recommendations=result["recommendations"],
+            exercise_tips=result.get("exercise_tips"),
             source="backphoto",
         )
 
         await app_state.session_store.upsert_payload(session_id, "backphoto", response.model_dump())
         await app_state.session_store.upsert_payload(session_id, "quantum_confidence_score", response.quantum_confidence_score)
         await app_state.session_store.upsert_payload(session_id, "risk_level", response.risk_level.value)
+        if image_preview is not None:
+            await app_state.session_store.upsert_payload(session_id, "image_preview", image_preview)
+        if image.filename:
+            await app_state.session_store.upsert_payload(session_id, "file_name", image.filename)
         return response
     finally:
         temp_path.unlink(missing_ok=True)

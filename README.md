@@ -1,6 +1,6 @@
-# Sicilosis Quantum-Hybrid Scoliosis Intelligence Platform
+# Scoliosis Quantum-Hybrid Scoliosis Intelligence Platform
 
-Sicilosis is a dual-path FastAPI backend for scoliosis screening and reporting.
+Scoliosis is a dual-path FastAPI backend for scoliosis screening and reporting.
 
 - Back photo path: cellphone photo analyzed with a Roboflow ensemble across object detection, classification, and keypoint detection.
 - X-ray path: clinical x-ray routed into your custom quantum-hybrid deep learning pipeline under `models/`.
@@ -30,7 +30,7 @@ flowchart LR
 ## Project Layout
 
 ```text
-sicilosis-backend/
+scoliosis-backend/
 ├── app/
 │   ├── main.py
 │   ├── core/
@@ -197,7 +197,7 @@ curl -X POST http://127.0.0.1:8000/api/report/generate \
   -d '{
     "session_id": "YOUR_SESSION_ID",
     "include_tamil": true,
-    "title": "Sicilosis Quantum-Hybrid Scoliosis Report"
+    "title": "Scoliosis Quantum-Hybrid Scoliosis Report"
   }'
 ```
 

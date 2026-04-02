@@ -11,7 +11,7 @@ router = APIRouter(tags=["Health"])
 async def health_check() -> HealthResponse:
     return HealthResponse(
         status="ok",
-        service="Sicilosis Quantum-Hybrid Engine",
+        service="Scoliosis Quantum-Hybrid Engine",
         version="v2.0",
-        model_banner="Sicilosis Quantum-Hybrid Engine v2.0 | Roboflow Models: dgqy2, myka6, 7bemw",
+        model_banner="Scoliosis Quantum-Hybrid Engine v2.0 | Roboflow Models: dgqy2, myka6, 7bemw",
     )

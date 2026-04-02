@@ -1,1 +1,1 @@
-"""Sicilosis backend application package."""
+"""Scoliosis backend application package."""

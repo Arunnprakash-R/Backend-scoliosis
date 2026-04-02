@@ -11,7 +11,7 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 class Settings(BaseSettings):
     model_config = SettingsConfigDict(env_file=".env", env_file_encoding="utf-8", extra="ignore", case_sensitive=False)
 
-    app_name: str = "Sicilosis Quantum-Hybrid Engine"
+    app_name: str = "Scoliosis Quantum-Hybrid Engine"
     app_version: str = "2.0.0"
     environment: Literal["development", "staging", "production", "test"] = "development"
     api_prefix: str = "/api"
@@ -34,7 +34,7 @@ class Settings(BaseSettings):
     roboflow_keypoint_model: str = "scoliosis-detection-7bemw/1"
     roboflow_api_url: str = "https://detect.roboflow.com"
 
-    xray_model_entrypoint: str | None = None
+    xray_model_entrypoint: str | None = "models.xray_inference"
     xray_model_dir: Path = Path("models")
 
     pdf_font_path: str | None = None

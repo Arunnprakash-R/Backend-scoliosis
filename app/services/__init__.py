@@ -1,1 +1,1 @@
-"""Service layer for Sicilosis."""
+"""Service layer for Scoliosis."""
